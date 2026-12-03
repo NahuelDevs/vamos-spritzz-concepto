@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vamos Spritzz — La previa inteligente · 1 lata = 3 Spritz</title>
+<meta name="description" content="Vamos Spritzz: Spritz premium estilo italiano, listo para tomar. 1 lata de 473 ml = 3 Spritz. Hecho en Uruguay para tus previas, playas, asados y fiestas.">
+<meta name="theme-color" content="#F2581B">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:title" content="Vamos Spritzz — La previa inteligente">
+<meta property="og:description" content="1 lata = 3 Spritz. Spritz premium estilo italiano, hecho en Uruguay.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/float.jpg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+<!-- ========== PRELOADER ========== -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__fill"><svg class="loader__wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 Q 150 0 300 30 T 600 30 T 900 30 T 1200 30 V60 H0Z"/></svg></div>
+  <div class="loader__inner">
+    <img class="loader__logo" src="assets/logo.png" alt="">
+    <div class="loader__count"><span class="js-count">0</span><sup>%</sup></div>
+    <p class="loader__msg">Enfriando las latas<span class="dots">…</span></p>
+  </div>
+</div>
+
+<!-- ========== AGE GATE ========== -->
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
+  <div class="gate__card">
+    <img src="assets/logo.png" alt="Vamos Spritzz" class="gate__logo">
+    <h2 id="gate-title" class="gate__title">¿Sos mayor de&nbsp;18?</h2>
+    <p class="gate__sub">Para entrar a la previa tenés que tener edad legal para tomar alcohol en Uruguay.</p>
+    <div class="gate__actions">
+      <button class="btn btn--solid js-gate-yes">Sí, vamos</button>
+      <button class="btn btn--ghost js-gate-no">Todavía no</button>
+    </div>
+    <p class="gate__no" hidden>Volvé cuando cumplas 18. Te esperamos con una bien fría. 🍊</p>
+  </div>
+</div>
+
+<!-- ========== NAV ========== -->
+<header class="nav">
+  <a href="#top" class="nav__logo" aria-label="Vamos Spritzz, inicio"><img src="assets/logo.png" alt="Vamos Spritzz"></a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#ritual">El ritual</a>
+    <a href="#lata">La lata</a>
+    <a href="#momentos">Momentos</a>
+    <a href="#donde">Dónde</a>
+  </nav>
+  <a href="#packs" class="nav__cta btn btn--solid btn--sm">Pedí tu pack</a>
+</header>
+
+<main id="top">
+
+<!-- ========== HERO ========== -->
+<section class="hero" aria-label="Vamos Spritzz">
+  <div class="hero__sticky">
+    <div class="hero__media">
+      <video class="hero__video" poster="assets/float.jpg" autoplay muted loop playsinline preload="auto"><source src="assets/video/float_m.mp4" type="video/mp4" media="(max-width: 820px)"><source src="assets/video/float.mp4" type="video/mp4"></video>
+      <div class="hero__shade"></div>
+    </div>
+
+    <p class="hero__eyebrow"><span class="line"><span>Spritz premium estilo italiano</span></span><span class="line"><span>Hecho en Uruguay 🇺🇾</span></span></p>
+
+    <h1 class="hero__title">
+      <span class="hero__l hero__l--left"><span class="line"><span>La previa</span></span></span>
+      <span class="hero__l hero__l--right"><span class="line"><span><em>inteligente.</em></span></span></span>
+    </h1>
+
+    <div class="hero__bottom">
+      <div class="chip"><b>1 lata</b> = <b>3 Spritz</b></div>
+      <div class="hero__scroll"><span>Scrolleá</span><i></i></div>
+      <div class="hero__specs">473 ml · 5,2% vol</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MANIFESTO ========== -->
+<section class="manifesto" aria-label="Manifiesto">
+  <p class="kicker" data-reveal>( ¿Por qué pagar por 3? )</p>
+  <p class="manifesto__text js-words">
+    Una lata <span class="pill"><img src="assets/pour.jpg" alt=""></span> rinde tres Spritz. Sin bar, sin medidas, sin vueltas. El aperitivo italiano de siempre <span class="pill"><img src="assets/toast.jpg" alt=""></span> listo para tomar, bien frío y hecho en Uruguay para tus previas <span class="pill"><img src="assets/playa.jpg" alt=""></span>
+  </p>
+</section>
+
+<!-- ========== RITUAL (scroll-scrubbed video) ========== -->
+<section class="ritual" id="ritual" aria-label="El ritual">
+  <div class="ritual__sticky">
+    <div class="ritual__layers">
+      <video class="ritual__v is-active" data-i="0" poster="assets/open.jpg" muted playsinline preload="auto"><source src="assets/video/open_m.mp4" type="video/mp4" media="(max-width: 820px)"><source src="assets/video/open.mp4" type="video/mp4"></video>
+      <video class="ritual__v" data-i="1" poster="assets/pour.jpg" muted playsinline preload="auto"><source src="assets/video/pour_m.mp4" type="video/mp4" media="(max-width: 820px)"><source src="assets/video/pour.mp4" type="video/mp4"></video>
+      <video class="ritual__v" data-i="2" poster="assets/toast.jpg" muted playsinline preload="auto"><source src="assets/video/toast_m.mp4" type="video/mp4" media="(max-width: 820px)"><source src="assets/video/toast.mp4" type="video/mp4"></video>
+      <div class="ritual__shade"></div>
+    </div>
+
+    <div class="ritual__head">
+      <span class="kicker kicker--light">El ritual</span>
+      <span class="ritual__count"><b class="js-ritual-n">01</b> / 03</span>
+    </div>
+
+    <div class="ritual__copy">
+      <article class="ritual__step is-active" data-i="0">
+        <h2 class="ritual__title">Abrila<span class="dot">.</span></h2>
+        <p class="ritual__text">Click. <em>Psss.</em> Ese sonido es el comienzo oficial de la previa.</p>
+      </article>
+      <article class="ritual__step" data-i="1">
+        <h2 class="ritual__title">Servila<span class="dot">.</span></h2>
+        <p class="ritual__text">Copa balón, mucho hielo, una rodaja de naranja y un tercio de lata. <em>Un Spritz de bar, en tu casa.</em></p>
+      </article>
+      <article class="ritual__step" data-i="2">
+        <h2 class="ritual__title">Brindá<span class="dot">.</span></h2>
+        <p class="ritual__text">Y repetí dos veces más. <em>3 amigos, 3 brindis, 1 sola lata.</em></p>
+      </article>
+    </div>
+
+    <div class="ritual__bar" aria-hidden="true">
+      <span><i></i></span><span><i></i></span><span><i></i></span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 1 = 3 ========== -->
+<section class="math" aria-label="1 lata = 3 Spritz">
+  <div class="math__eq">
+    <div class="math__side">
+      <img class="math__can" src="assets/cut/can.webp" alt="Lata de Vamos Spritzz" loading="lazy">
+      <span class="math__num">1</span>
+      <span class="math__lbl">lata</span>
+    </div>
+    <span class="math__op">=</span>
+    <div class="math__side">
+      <div class="math__glasses">
+        <img class="glass" src="assets/cut/glass.webp" alt="" loading="lazy">
+        <img class="glass" src="assets/cut/glass.webp" alt="" loading="lazy">
+        <img class="glass" src="assets/cut/glass.webp" alt="" loading="lazy">
+      </div>
+      <span class="math__num">3</span>
+      <span class="math__lbl">Spritz</span>
+    </div>
+  </div>
+  <p class="math__sub" data-reveal>473 ml ÷ 3 ≈ 157 ml por copa. <em>Más Spritz. Menos gasto.</em></p>
+
+  <ul class="stats">
+    <li data-reveal><b><span class="js-num" data-to="473">0</span><small>ml</small></b><span>por lata</span></li>
+    <li data-reveal><b><span class="js-num" data-to="5.2" data-dec="1">0</span><small>%</small></b><span>alc. vol</span></li>
+    <li data-reveal><b><span class="js-num" data-to="3">0</span><small>×</small></b><span>Spritz por lata</span></li>
+    <li data-reveal><b><span class="js-num" data-to="0">0</span><small></small></b><span>complicaciones</span></li>
+  </ul>
+</section>
+
+<!-- ========== MARQUEE ========== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Playa</span><i>✺</i><span>Previas</span><i>✺</i><span>Asados</span><i>✺</i><span>Fiestas</span><i>✺</i><span>Sunsets</span><i>✺</i><span>Fútbol</span><i>✺</i><span>After office</span><i>✺</i>
+    <span>Playa</span><i>✺</i><span>Previas</span><i>✺</i><span>Asados</span><i>✺</i><span>Fiestas</span><i>✺</i><span>Sunsets</span><i>✺</i><span>Fútbol</span><i>✺</i><span>After office</span><i>✺</i>
+  </div>
+</div>
+
+<!-- ========== PRODUCT ========== -->
+<section class="product" id="lata" aria-label="La lata">
+  <div class="product__media">
+    <div class="stage js-stage">
+      <div class="stage__sun"></div>
+      <div class="stage__rays" aria-hidden="true"></div>
+      <img class="fl fl--o1" data-d="1.6" src="assets/cut/orange.webp" alt="" loading="lazy">
+      <img class="fl fl--i1" data-d="1.1" src="assets/cut/ice.webp" alt="" loading="lazy">
+      <img class="stage__can" data-d="0.45" src="assets/cut/can.webp" alt="Lata de Vamos Spritzz 473 ml" loading="lazy">
+      <img class="fl fl--w1" data-d="2.2" src="assets/cut/wedge.webp" alt="" loading="lazy">
+      <img class="fl fl--i2" data-d="1.8" src="assets/cut/ice2.webp" alt="" loading="lazy">
+      <img class="fl fl--o2" data-d="2.6" src="assets/cut/orange.webp" alt="" loading="lazy">
+    </div>
+    <div class="product__badge" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ">BEBER BIEN FRÍA · UN SPRITZ, PER FAVORE · </textPath></text></svg>
+      <span>🍊</span>
+    </div>
+  </div>
+
+  <div class="product__copy">
+    <p class="kicker" data-reveal>( Lo que hay adentro )</p>
+    <h2 class="h2" data-reveal>Alma italiana,<br><em>hecho acá.</em></h2>
+    <ol class="ingr">
+      <li data-reveal><span class="ingr__n">01</span><div><h3>Vino espumante</h3><p>Base de vino espumante de calidad premium. Burbuja fina y carácter italiano en cada sorbo.</p></div></li>
+      <li data-reveal><span class="ingr__n">02</span><div><h3>Azúcar natural</h3><p>Dulzor balanceado que acompaña al vino sin taparlo. Amargo justo, fresco siempre.</p></div></li>
+      <li data-reveal><span class="ingr__n">03</span><div><h3>Colorantes naturales</h3><p>Rojo carmín y amarillo de achiote: ese naranja de atardecer, sin artificios.</p></div></li>
+      <li data-reveal><span class="ingr__n">04</span><div><h3>Hielo, naranja y amigos</h3><p>Lo único que ponés vos. Bien fría, siempre.</p></div></li>
+    </ol>
+    <dl class="specs" data-reveal>
+      <div><dt>Volumen</dt><dd>473 ml</dd></div>
+      <div><dt>Graduación</dt><dd>5,2% vol</dd></div>
+      <div><dt>Rinde</dt><dd>3 Spritz</dd></div>
+      <div><dt>Origen</dt><dd>Colón, Montevideo</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ========== DRINK ========== -->
+<section class="drink" aria-label="Tomala como quieras">
+  <div class="drink__media">
+    <video class="drink__video" poster="assets/drink.jpg" muted loop playsinline preload="none"><source src="assets/video/drink_m.mp4" type="video/mp4" media="(max-width: 820px)"><source src="assets/video/drink.mp4" type="video/mp4"></video>
+  </div>
+  <div class="drink__copy">
+    <h2 class="drink__title"><span class="line"><span>En copa</span></span><span class="line"><span><em>o directo</em></span></span><span class="line"><span>de la lata.</span></span></h2>
+    <p class="drink__sub" data-reveal>Vos elegís. La única regla: <b>bien fría</b>.</p>
+  </div>
+</section>
+
+<!-- ========== MOMENTOS (horizontal) ========== -->
+<section class="moments" id="momentos" aria-label="Momentos">
+  <div class="moments__sticky">
+    <div class="moments__head">
+      <p class="kicker">( Para cada plan )</p>
+      <h2 class="h2">Donde haya amigos,<br><em>hay previa.</em></h2>
+    </div>
+    <div class="moments__track">
+      <article class="mcard">
+        <div class="mcard__img"><img src="assets/playa.jpg" alt="Lata de Vamos Spritzz en una conservadora con hielo en la playa" loading="lazy"></div>
+        <h3 class="mcard__t">Playa</h3><p>Conservadora, arena y sunset en José Ignacio.</p>
+      </article>
+      <article class="mcard">
+        <div class="mcard__img"><img src="assets/previa.jpg" alt="Amigos en una previa en un balcón con latas de Vamos Spritzz" loading="lazy"></div>
+        <h3 class="mcard__t">Previas</h3><p>Antes de salir, la lata que rinde para todos.</p>
+      </article>
+      <article class="mcard">
+        <div class="mcard__img"><img src="assets/asado.jpg" alt="Asado con amigos y copas de Spritz" loading="lazy"></div>
+        <h3 class="mcard__t">Asados</h3><p>Mientras se hace la carne, el aperitivo ya está.</p>
+      </article>
+      <article class="mcard">
+        <div class="mcard__img"><img src="assets/fiesta.jpg" alt="Fiesta al atardecer junto a una piscina en Punta del Este" loading="lazy"></div>
+        <h3 class="mcard__t">Fiestas</h3><p>Para la juntada que se estira hasta tarde.</p>
+      </article>
+      <article class="mcard mcard--end">
+        <p class="mcard__big">¿Y la tuya<br><em>cuándo es?</em></p>
+        <a href="#packs" class="btn btn--solid">Armá tu previa</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PACKS ========== -->
+<section class="packs" id="packs" aria-label="Packs y precios">
+  <p class="kicker" data-reveal>( Armá tu previa )</p>
+  <h2 class="h2 h2--center" data-reveal>Más latas,<br><em>mejor precio.</em></h2>
+
+  <div class="packs__grid">
+    <article class="pack" data-reveal>
+      <div class="pack__cans pack__cans--1" aria-hidden="true"><img src="assets/cut/can_sm.webp" alt="" loading="lazy"></div>
+      <p class="pack__name">La lata</p>
+      <p class="pack__qty">1 lata · <b>3 Spritz</b></p>
+      <p class="pack__price"><small>$</small>199</p>
+      <p class="pack__per">por lata de 473 ml</p>
+      <ul class="pack__list"><li>Ideal para probarla</li><li>Rinde para 3 copas</li></ul>
+    </article>
+    <article class="pack" data-reveal>
+      <p class="pack__tag">5% off</p>
+      <div class="pack__cans pack__cans--3" aria-hidden="true"><img src="assets/cut/can_sm.webp" alt="" loading="lazy"><img src="assets/cut/can_sm.webp" alt="" loading="lazy"><img src="assets/cut/can_sm.webp" alt="" loading="lazy"></div>
+      <p class="pack__name">Previa Pack</p>
+      <p class="pack__qty">6 latas · <b>18 Spritz</b></p>
+      <p class="pack__price"><small>$</small>189</p>
+      <p class="pack__per">por lata</p>
+      <ul class="pack__list"><li>La previa del finde, resuelta</li><li>Para 6 amigos, sobra</li></ul>
+    </article>
+    <article class="pack pack--hot" data-reveal>
+      <p class="pack__tag">10% off · envío gratis</p>
+      <div class="pack__cans pack__cans--5" aria-hidden="true"><img src="assets/cut/can_sm.webp" alt="" loading="lazy"><img src="assets/cut/can_sm.webp" alt="" loading="lazy"><img src="assets/cut/can_sm.webp" alt="" loading="lazy"><img src="assets/cut/can_sm.webp" alt="" loading="lazy"><img src="assets/cut/can_sm.webp" alt="" loading="lazy"></div>
+      <p class="pack__name">Juntada Pack</p>
+      <p class="pack__qty">12 latas · <b>36 Spritz</b></p>
+      <p class="pack__price"><small>$</small>179</p>
+      <p class="pack__per">por lata</p>
+      <ul class="pack__list"><li>El mejor precio por Spritz</li><li>Envío gratis con 12 unidades</li></ul>
+    </article>
+  </div>
+
+  <div class="packs__cta" data-reveal>
+    <a class="btn btn--solid btn--lg" href="https://dm.wa.link/3bi0my" target="_blank" rel="noopener">Pedilo por WhatsApp</a>
+    <a class="btn btn--ghost btn--lg" href="https://tadadelivery.com.uy/collections/vamos-sprittz" target="_blank" rel="noopener">Comprar en TaDa</a>
+  </div>
+  <p class="packs__note" data-reveal>Precios en pesos uruguayos. Entregas en Montevideo y Punta del Este.</p>
+</section>
+
+<!-- ========== DÓNDE ========== -->
+<section class="where" id="donde" aria-label="Dónde comprar">
+  <div class="where__head">
+    <p class="kicker kicker--light" data-reveal>( Dónde encontrarla )</p>
+    <h2 class="h2 h2--light" data-reveal>Supermercados<br><em>&amp; delivery.</em></h2>
+  </div>
+  <ul class="where__list">
+    <li><span>TaDa Delivery</span><small>Delivery</small></li>
+    <li><span>PedidosYa</span><small>Delivery</small></li>
+    <li><span>Tienda Inglesa</span><small>Súper</small></li>
+    <li><span>Devoto</span><small>Súper</small></li>
+    <li><span>Disco</span><small>Súper</small></li>
+    <li><span>Géant</span><small>Híper</small></li>
+    <li><span>Tata</span><small>Súper</small></li>
+    <li><span>Macromercado</span><small>Mayorista</small></li>
+    <li><span>Fresh Market</span><small>Súper</small></li>
+  </ul>
+</section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="foot">
+  <div class="foot__top">
+    <p class="foot__kicker">Un Spritz, <em>per favore.</em></p>
+    <a class="foot__big" href="https://dm.wa.link/3bi0my" target="_blank" rel="noopener" aria-label="Pedilo por WhatsApp">¡Vamos!</a>
+  </div>
+  <div class="foot__cols">
+    <div>
+      <h4>Pedidos</h4>
+      <a href="https://dm.wa.link/3bi0my" target="_blank" rel="noopener">WhatsApp — respuesta rápida</a>
+      <a href="mailto:ryan@thewine-experience.com">ryan@thewine-experience.com</a>
+    </div>
+    <div>
+      <h4>Seguinos</h4>
+      <a href="https://www.instagram.com/vamos.spritzz/" target="_blank" rel="noopener">Instagram · @vamos.spritzz</a>
+      <a href="https://tadadelivery.com.uy/collections/vamos-sprittz" target="_blank" rel="noopener">Tienda en TaDa</a>
+    </div>
+    <div>
+      <h4>Elaborado por</h4>
+      <p>Bodegas y Viñedos Famiglia Passadore<br>César Mayo Gutiérrez 2211, Colón, Montevideo<br>INAVI 7059</p>
+    </div>
+  </div>
+  <div class="foot__legal">
+    <span>Concepto de rediseño — no es el sitio oficial de la marca · Hecho en Uruguay con alma italiana</span>
+    <span>Beber con moderación. Prohibida su venta a menores de 18 años.</span>
+  </div>
+</footer>
+
+<p class="concept">Concepto · propuesta de rediseño</p>
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<a href="#packs" class="float-cta" aria-label="Pedí ahora"><img src="assets/can-front.jpg" alt=""><span>Pedí ahora</span></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
