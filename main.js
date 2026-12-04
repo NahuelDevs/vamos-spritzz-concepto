@@ -12,10 +12,29 @@
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
-  /* ---------- Smooth scroll ---------- */
+  /* Phones get a lighter, swipe-first experience; desktop keeps the scroll storytelling */
+  const mqMobile = matchMedia('(max-width: 820px), (pointer: coarse) and (max-height: 520px)'); // phones in both orientations
+  const isMobile = mqMobile.matches;
+  const isTouch = matchMedia('(hover: none), (pointer: coarse)').matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  body.classList.toggle('is-mobile', isMobile);
+  // crossing the breakpoint (e.g. rotating a tablet) needs a different layout: reload once
+  let rl; mqMobile.addEventListener?.('change', () => { clearTimeout(rl); rl = setTimeout(() => location.reload(), 400); });
+  if (isMobile) { // anchor #ritual should land on the mobile version
+    $('.ritual').removeAttribute('id');
+    $('.ritual-m').id = 'ritual';
+  }
+
+  /* safe play(): iOS Low Power Mode / data saver reject autoplay — keep the poster, retry on first touch */
+  const tryPlay = (v) => { const p = v.play(); if (p) p.catch(() => v.classList.add('needs-tap')); };
+  const pendingTap = new Set();
+  addEventListener('touchend', () => { pendingTap.forEach((v) => tryPlay(v)); pendingTap.clear(); }, { once: true, passive: true });
+
+  /* ---------- Smooth scroll (desktop only — phones keep native momentum) ---------- */
   let lenis = null;
-  if (!reduce && window.Lenis) {
+  if (!reduce && !isTouch && window.Lenis) {
     lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -82,7 +101,7 @@
     document.fonts ? document.fonts.ready : Promise.resolve(),
     new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }))),
   ]).then(() => (loaded = true));
-  setTimeout(() => (loaded = true), 6000); // never hang
+  setTimeout(() => (loaded = true), isMobile ? 2500 : 6000); // never hang (shorter on phones / slow networks)
 
   const tick = gsap.to(state, {
     v: 88, duration: 1.6, ease: 'power2.out',
@@ -98,15 +117,16 @@
   tick.then(() => (loaded ? finishLoader() : assetsReady.then(finishLoader)));
 
   const AGE_KEY = 'vs-age-ok';
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   function afterLoad() {
-    if (localStorage.getItem(AGE_KEY) === '1') return intro();
+    if (store.get(AGE_KEY) === '1') return intro();
     const gate = $('.gate');
     gate.hidden = false;
     body.classList.add('is-gated');
     gsap.to('.loader', { autoAlpha: 0, duration: 0.5, delay: 0.1 });
     gsap.from('.gate__card > *', { y: 30, opacity: 0, stagger: 0.08, duration: 0.9, ease: 'expo.out' });
     $('.js-gate-yes').addEventListener('click', () => {
-      localStorage.setItem(AGE_KEY, '1');
+      store.set(AGE_KEY, '1');
       gsap.to(gate, { yPercent: -100, duration: 1.1, ease: 'expo.inOut', onComplete: () => { gate.hidden = true; body.classList.remove('is-gated'); } });
       intro(0.45);
     }, { once: true });
@@ -126,7 +146,7 @@
   }
 
   /* ---------- Hero: video shrinks into a card ---------- */
-  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: true } })
+  if (!isMobile) gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: true } })
     .to('.hero__media', { clipPath: 'inset(9% 6% 9% 6% round 32px)', ease: 'none' }, 0)
     .to('.hero__video', { scale: 1, ease: 'none' }, 0)
     .to('.hero__l--left', { xPercent: -40, opacity: 0, ease: 'none' }, 0)
@@ -134,18 +154,41 @@
     .to('.hero__eyebrow, .hero__bottom', { opacity: 0, ease: 'none', duration: 0.4 }, 0);
 
   /* ---------- Manifesto word reveal ---------- */
-  gsap.to('.manifesto .w', {
+  if (!isMobile) gsap.to('.manifesto .w', {
     opacity: 1, stagger: 0.1, ease: 'none',
     scrollTrigger: { trigger: '.manifesto__text', start: 'top 82%', end: 'bottom 55%', scrub: true },
   });
+  else gsap.from('.manifesto__text', { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.manifesto', start: 'top 80%' } });
 
-  /* ---------- Ritual: scroll-scrubbed videos ---------- */
-  const vids = $$('.ritual__v');
+  /* ---------- Hero video: pause when off-screen (battery) ---------- */
+  const heroV = $('.hero__video');
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) tryPlay(heroV); else heroV.pause(); }).observe(heroV);
+  pendingTap.add(heroV);
+
+  /* ---------- Ritual (mobile): square cards that autoplay when on screen ---------- */
+  if (isMobile) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; }
+        if (!saveData) tryPlay(v);
+      } else v.pause();
+    }), { threshold: 0.45, rootMargin: '0px 0px -5% 0px' });
+    $$('.rcard__v').forEach((v) => {
+      io.observe(v);
+      v.addEventListener('click', () => (v.paused ? tryPlay(v) : v.pause()));
+    });
+    gsap.utils.toArray('.rcard').forEach((c) => gsap.from(c, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 88%' } }));
+  }
+
+  /* ---------- Ritual (desktop): scroll-scrubbed videos ---------- */
+  const vids = isMobile ? [] : $$('.ritual__v');
+  vids.forEach((v) => { v.src = v.dataset.src; v.preload = 'auto'; });
   const steps = $$('.ritual__step');
   const bars = $$('.ritual__bar i');
   const nEl = $('.js-ritual-n');
   let rTarget = 0, rCur = 0, rActive = 0;
-  ScrollTrigger.create({
+  if (!isMobile) ScrollTrigger.create({
     trigger: '.ritual', start: 'top top', end: 'bottom bottom',
     onUpdate: (s) => (rTarget = s.progress),
   });
@@ -159,7 +202,7 @@
     nEl.textContent = String(i + 1).padStart(2, '0');
     rActive = i;
   };
-  gsap.ticker.add(() => {
+  if (!isMobile) gsap.ticker.add(() => {
     rCur += (rTarget - rCur) * 0.14;
     const p = Math.min(0.9999, Math.max(0, rCur)) * 3;
     const i = Math.floor(p);
@@ -174,7 +217,7 @@
   });
   // iOS needs a user gesture before seeking works reliably
   const unlock = () => { vids.forEach((v) => { const p = v.play(); if (p) p.then(() => v.pause()).catch(() => {}); }); };
-  addEventListener('touchstart', unlock, { once: true, passive: true });
+  if (vids.length && isTouch) addEventListener('touchstart', unlock, { once: true, passive: true }); // iPad / touch laptops
 
   /* ---------- 1 = 3 ---------- */
   gsap.from('.math__side', {
@@ -237,7 +280,7 @@
   }
 
   /* ---------- Drink: card opens to full-bleed ---------- */
-  gsap.to('.drink__media', {
+  if (!isMobile) gsap.to('.drink__media', {
     clipPath: 'inset(0% 0% round 0px)', ease: 'none',
     scrollTrigger: { trigger: '.drink', start: 'top bottom', end: 'top top', scrub: true },
   });
@@ -246,10 +289,12 @@
     onEnter: () => gsap.to('.drink__title .line > span', { yPercent: 0, stagger: 0.1, duration: 1.3, ease: 'expo.out' }),
   });
   const drinkV = $('.drink__video');
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { drinkV.preload = 'auto'; drinkV.play().catch(() => {}); } else drinkV.pause(); }, { threshold: 0.15 }).observe(drinkV);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { drinkV.preload = 'auto'; if (!saveData || !isMobile) tryPlay(drinkV); } else drinkV.pause(); }, { threshold: 0.15 }).observe(drinkV);
+  drinkV.addEventListener('click', () => (drinkV.paused ? tryPlay(drinkV) : drinkV.pause()));
 
   /* ---------- Momentos: horizontal scroll ---------- */
   const mSec = $('.moments'), track = $('.moments__track');
+  if (!isMobile) {
   const mDist = () => Math.max(0, track.scrollWidth - innerWidth);
   const sizeMoments = () => (mSec.style.height = (mDist() + innerHeight) + 'px');
   sizeMoments();
@@ -262,6 +307,7 @@
     xPercent: -6, ease: 'none',
     scrollTrigger: { trigger: mSec, start: 'top top', end: 'bottom bottom', scrub: true },
   }));
+  }
 
   /* ---------- Generic reveals ---------- */
   ScrollTrigger.batch('[data-reveal]', {
@@ -287,6 +333,11 @@
     fcta.classList.toggle('is-on', y > innerHeight * 1.2 && packsTop > innerHeight * 0.8);
   };
   lenis ? lenis.on('scroll', (e) => onScroll(e.scroll)) : addEventListener('scroll', () => onScroll(scrollY), { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) $$('video').forEach((v) => v.pause());
+    else { if (heroV.getBoundingClientRect().bottom > 0) tryPlay(heroV); }
+  });
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
