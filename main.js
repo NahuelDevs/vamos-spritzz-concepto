@@ -97,11 +97,12 @@
   const fill = $('.loader__fill');
   const state = { v: 0 };
   let loaded = false;
-  const assetsReady = Promise.all([
+  const assetsAll = Promise.all([
     document.fonts ? document.fonts.ready : Promise.resolve(),
     new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }))),
-  ]).then(() => (loaded = true));
-  setTimeout(() => (loaded = true), isMobile ? 2500 : 6000); // never hang (shorter on phones / slow networks)
+  ]);
+  // iOS Safari may never fire "load" (video preload, low power…): the loader must not wait on it forever
+  const assetsReady = Promise.race([assetsAll, new Promise((r) => setTimeout(r, isMobile ? 2500 : 6000))]).then(() => (loaded = true));
 
   const tick = gsap.to(state, {
     v: 88, duration: 1.6, ease: 'power2.out',
@@ -118,7 +119,9 @@
 
   const AGE_KEY = 'vs-age-ok';
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  let afterDone = false;
   function afterLoad() {
+    if (afterDone) return; afterDone = true;
     if (store.get(AGE_KEY) === '1') return intro();
     const gate = $('.gate');
     gate.hidden = false;
@@ -133,17 +136,28 @@
     $('.js-gate-no').addEventListener('click', () => { $('.gate__no').hidden = false; $('.gate__actions').style.display = 'none'; });
   }
 
+  let introDone = false;
   function intro(delay = 0) {
+    if (introDone) return; introDone = true;
     body.classList.remove('is-loading');
     const tl = gsap.timeline({ delay });
     if ($('.loader') && getComputedStyle($('.loader')).opacity !== '0') {
       tl.to('.loader', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' });
     }
-    tl.from('.hero__video', { scale: 1.35, duration: 1.8, ease: 'expo.out' }, '-=0.6')
+    if (isMobile) tl.from('.hero__media', { opacity: 0, duration: 1, ease: 'power2.out' }, '-=0.6'); // no zoom on phones: the video just appears
+    else tl.from('.hero__video', { scale: 1.35, duration: 1.8, ease: 'expo.out' }, '-=0.6');
+    tl
       .to('.hero .line > span', { yPercent: 0, duration: 1.3, stagger: 0.09, ease: 'expo.out' }, '-=1.5')
       .to('.hero__bottom', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, '-=0.9')
       .add(() => { $('.loader')?.remove(); lenis?.start(); ScrollTrigger.refresh(); });
   }
+
+  setTimeout(() => {
+    if (introDone || !$('.gate').hidden) return;
+    gsap.set('.hero .line > span', { yPercent: 0 }); gsap.set('.hero__bottom', { opacity: 1, y: 0 });
+    $('.loader')?.remove(); body.classList.remove('is-loading');
+    if (store.get(AGE_KEY) === '1') introDone = true; else afterLoad();
+  }, 8000);
 
   /* ---------- Hero: video shrinks into a card ---------- */
   if (!isMobile) gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: true } })

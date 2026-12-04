@@ -372,23 +372,27 @@ video{background:#1a0a05}
   /* Nav + floating bits respect the notch / home bar */
   .nav{padding-top:max(12px, env(safe-area-inset-top));padding-left:max(var(--pad), env(safe-area-inset-left));padding-right:max(var(--pad), env(safe-area-inset-right))}
   .float-cta{bottom:max(14px, env(safe-area-inset-bottom));right:max(14px, env(safe-area-inset-right))}
-  .concept{top:calc(84px + env(safe-area-inset-top))}
+  .concept{position:absolute;top:calc(84px + env(safe-area-inset-top))}
   .hero__bottom{bottom:max(20px, calc(env(safe-area-inset-bottom) + 12px))}
 
   /* Ritual: desktop scrub hidden, cards instead */
   .ritual{display:none}
-  .ritual-m{display:block;background:var(--ink);color:var(--cream);padding:90px var(--pad) 70px}
-  .ritual-m__head{margin-bottom:36px}
+  .ritual-m{display:block;background:var(--ink);color:var(--cream);padding:90px 0 0}
+  .ritual-m__head{margin:0 var(--pad) 32px}
   .ritual-m__head .kicker{display:block;margin-bottom:14px}
-  .rcard{margin-bottom:44px}
-  .rcard:last-child{margin-bottom:0}
-  .rcard__media{position:relative;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;background:#1a0a05;margin-bottom:18px;transform:translateZ(0)}
-  .rcard__v{width:100%;height:100%;object-fit:cover}
-  .rcard__n{position:absolute;top:14px;left:14px;font-weight:800;font-size:.85rem;letter-spacing:.08em;background:rgba(42,18,10,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:.4em .8em;border-radius:999px}
-  .rcard__t{font-size:clamp(56px,17vw,90px);font-weight:800;letter-spacing:-.06em;line-height:.85;margin-bottom:10px}
+  .rcard{margin:0}
+  .rcard__media{position:relative;aspect-ratio:4/5;max-height:88svh;width:100%;overflow:hidden;background:var(--ink);transform:translateZ(0)}
+  .rcard + .rcard .rcard__media{border-top:2px solid var(--ink)}
+  .rcard__v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .rcard__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,18,10,.35) 0,transparent 22%,transparent 50%,rgba(42,18,10,.85) 100%);pointer-events:none}
+  .rcard__n{position:absolute;z-index:2;top:16px;left:var(--pad);font-weight:800;font-size:.85rem;letter-spacing:.08em;background:rgba(42,18,10,.55);padding:.4em .8em;border-radius:999px}
+  .rcard__body{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:22px}
+  .rcard__t{font-size:clamp(54px,16vw,88px);font-weight:800;letter-spacing:-.06em;line-height:.85;margin-bottom:10px;text-shadow:0 6px 30px rgba(42,18,10,.5)}
   .rcard__t .dot{color:var(--orange)}
-  .rcard__p{font-size:1.1rem;line-height:1.35;opacity:.9}
+  .rcard__p{font-size:1.05rem;line-height:1.35;max-width:32ch}
   .rcard__p em{color:var(--amber);font-size:1.1em}
+  .hero__video{transform:none;will-change:auto}
+  .hero__media{clip-path:none;will-change:auto}
 
   /* Manifesto: words fully readable */
   .manifesto__text .w{opacity:1}
@@ -415,3 +419,7 @@ video{background:#1a0a05}
   .stage__rays{animation-duration:90s}
 }
 @media (max-width:820px) and (prefers-reduced-data:reduce){ .hero__video{display:none} }
+
+/* failsafe: if JS never finishes, don't trap the visitor behind the loader */
+@keyframes loaderBail{to{opacity:0;visibility:hidden}}
+.loader{animation:loaderBail .4s 9s forwards}
